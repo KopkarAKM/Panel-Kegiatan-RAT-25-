@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin — RAT ke-30 KOPKAR Adaro Karya Mandiri</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:    #0b1b4d;
+  --navy2:   #0f2167;
+  --blue:    #1e3a8a;
+  --gold:    #f59e0b;
+  --gold2:   #d97706;
+  --emerald: #059669;
+  --sidebar: 260px;
+}
+html,body{height:100%;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;background:#f0f4f9;color:#0f172a;}
+body{display:flex;flex-direction:column;}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);z-index:40;
+  background:linear-gradient(180deg,#0b1b4d 0%,#0d2070 55%,#0f2167 100%);
+  display:flex;flex-direction:column;
+  transition:transform 0.3s ease;
+}
+#sidebar::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 120% 60% at 50% 0%,rgba(245,158,11,0.07) 0%,transparent 70%);
+}
+.sb-logo{
+  padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0;position:relative;z-index:1;
+}
+.sb-logo-badge{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.25);
+  padding:3px 10px;border-radius:99px;margin-bottom:10px;
+}
+.sb-logo-badge span{font-size:10px;font-weight:800;color:#f59e0b;letter-spacing:1.5px;text-transform:uppercase;}
+.sb-logo h1{font-size:13.5px;font-weight:900;color:white;line-height:1.35;letter-spacing:-0.2px;}
+.sb-logo p{font-size:10.5px;color:rgba(255,255,255,0.38);font-weight:600;margin-top:3px;}
+.sb-nav{flex:1;padding:12px 10px;overflow-y:auto;position:relative;z-index:1;}
+.sb-nav::-webkit-scrollbar{display:none;}
+.sb-section-label{font-size:9.5px;font-weight:800;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:2.5px;padding:10px 12px 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;
+  cursor:pointer;margin-bottom:2px;transition:all 0.18s;
+  color:rgba(255,255,255,0.55);font-weight:700;font-size:13.5px;position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85);}
+.nav-item.active{background:rgba(255,255,255,0.12);color:white;box-shadow:inset 2px 0 0 #f59e0b;}
+.nav-item.active .nav-icon{opacity:1;}
+.nav-icon{font-size:18px;opacity:0.65;flex-shrink:0;}
+.nav-badge{
+  margin-left:auto;background:rgba(245,158,11,0.25);color:#f59e0b;
+  font-size:10px;font-weight:900;padding:1px 7px;border-radius:99px;
+}
+.sb-footer{padding:14px 12px;border-top:1px solid rgba(255,255,255,0.07);flex-shrink:0;position:relative;z-index:1;}
+.pin-status{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;
+  cursor:pointer;transition:all 0.18s;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+}
+.pin-status:hover{background:rgba(255,255,255,0.1);}
+.pin-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pin-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);}
+.pin-sub  {font-size:10px;color:rgba(255,255,255,0.3);font-weight:600;}
+.proj-link{
+  display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 13px;border-radius:14px;
+  background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.2);
+  cursor:pointer;text-decoration:none;transition:all 0.18s;
+}
+.proj-link:hover{background:rgba(245,158,11,0.22);}
+.proj-link span:first-child{font-size:16px;}
+.proj-link p:first-of-type{font-size:12px;font-weight:800;color:#fbbf24;}
+.proj-link p:last-of-type {font-size:10px;color:rgba(255,255,255,0.3);font-weight:600;}
+
+/* ── MAIN ── */
+#main{
+  margin-left:var(--sidebar);height:100%;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+#main::-webkit-scrollbar{width:5px;}
+#main::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px;}
+.main-topbar{
+  position:sticky;top:0;z-index:30;background:rgba(240,244,249,0.9);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,33,103,0.07);
+  padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;
+}
+.page-title{font-size:20px;font-weight:900;color:var(--navy2);letter-spacing:-0.3px;}
+.page-sub  {font-size:11.5px;color:#64748b;font-weight:600;margin-top:1px;}
+.main-content{padding:24px 28px;flex:1;}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:22px;}
+.stat-card{
+  background:white;border-radius:20px;border:1px solid rgba(15,33,103,0.07);
+  box-shadow:0 1px 8px rgba(15,33,103,0.05);padding:16px 18px;
+}
+.stat-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.8px;color:#94a3b8;margin-bottom:4px;}
+.stat-value{font-size:28px;font-weight:900;line-height:1.1;}
+.stat-sub  {font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:3px;}
+
+/* ── CARDS / PANELS ── */
+.panel{background:white;border-radius:22px;border:1px solid rgba(15,33,103,0.07);box-shadow:0 1px 8px rgba(15,33,103,0.05);}
+.panel-hd{padding:18px 22px 14px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.panel-title{font-size:15px;font-weight:900;color:var(--navy2);display:flex;align-items:center;gap:8px;}
+.panel-body{padding:18px 22px;}
+
+/* ── INPUTS ── */
+.inp{
+  width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px 16px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;
+  background:#f8fafc;color:#0f172a;transition:all 0.2s;
+}
+.inp:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(15,33,103,0.08);outline:none;background:white;}
+.inp::placeholder{color:#94a3b8;font-weight:500;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;cursor:pointer;transition:all 0.18s;border:none;}
+.btn:active{transform:scale(0.97);}
+.btn-navy{background:var(--navy2);color:white;padding:12px 22px;font-size:14px;box-shadow:0 4px 14px rgba(15,33,103,0.2);}
+.btn-navy:hover{background:var(--blue);}
+.btn-gold{background:var(--gold);color:#78350f;padding:12px 22px;font-size:14px;box-shadow:0 4px 14px rgba(245,158,11,0.25);}
+.btn-gold:hover{background:#fbbf24;}
+.btn-ghost{background:#f1f5f9;color:#475569;padding:10px 16px;font-size:13px;}
+.btn-ghost:hover{background:#e2e8f0;}
+.btn-sm{padding:8px 14px;font-size:12.5px;border-radius:11px;}
+.btn-danger{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;}
+.btn-danger:hover{background:#fee2e2;}
+.btn-emerald{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.btn-emerald:hover{background:#bbf7d0;}
+.btn-amber{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+.btn-amber:hover{background:#fde68a;}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* ── LOADING / SPINNER ── */
+@keyframes spin{to{transform:rotate(360deg);}}
+.spinner{border:2.5px solid rgba(15,33,103,0.15);border-top-color:var(--navy2);border-radius:50%;width:20px;height:20px;animation:spin 0.75s linear infinite;flex-shrink:0;}
+.spinner-sm{width:15px;height:15px;border-width:2px;}
+.spinner-white{border-color:rgba(255,255,255,0.2);border-top-color:white;}
+.spinner-gold{border-color:rgba(245,158,11,0.2);border-top-color:var(--gold);}
+
+/* ── MEMBER CARD ── */
+.member-card{
+  background:linear-gradient(135deg,#f8faff,white);
+  border:2px solid rgba(15,33,103,0.1);border-radius:18px;padding:18px 20px;
+  transition:all 0.3s;
+}
+.member-card.checkin-ok  {border-color:#86efac;background:linear-gradient(135deg,#f0fdf4,white);}
+.member-card.checkin-warn{border-color:#fcd34d;background:linear-gradient(135deg,#fffbeb,white);}
+.member-card.checkin-err {border-color:#fca5a5;background:linear-gradient(135deg,#fef2f2,white);}
+
+/* ── ABSENSI TABLE ── */
+.absen-table{width:100%;border-collapse:collapse;}
+.absen-table thead th{
+  background:#f8fafc;padding:10px 14px;text-align:left;
+  font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#64748b;
+  border-bottom:1px solid #f1f5f9;
+}
+.absen-table tbody td{padding:11px 14px;border-bottom:1px solid #f8fafc;font-size:13px;font-weight:600;vertical-align:middle;}
+.absen-table tbody tr:hover td{background:#f8fafc;}
+.absen-table tbody tr:last-child td{border-bottom:none;}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;}
+.badge-sesuai  {background:#dcfce7;color:#166534;}
+.badge-belum   {background:#e0f2fe;color:#075985;}
+.badge-kuas    {background:#fef3c7;color:#92400e;}
+.badge-tak     {background:#fff7ed;color:#9a3412;}
+.badge-tanpa   {background:#f1f5f9;color:#475569;}
+
+/* ── SESI CARDS (Door Prize) ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp 0.35s ease forwards;}
+.sesi-card{background:white;border-radius:20px;border:2px solid #f1f5f9;transition:box-shadow 0.2s,border-color 0.2s;}
+.sesi-card.aktif{border-color:#fcd34d;box-shadow:0 0 0 4px rgba(245,158,11,0.06);}
+.sesi-card.selesai{border-color:#86efac;}
+
+/* ── WHEEL ── */
+.wheel-pointer{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:28px solid #f59e0b;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.35));z-index:5;}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 30px rgba(245,158,11,0.15);}50%{box-shadow:0 0 55px rgba(245,158,11,0.35);}}
+.wheel-glow{animation:glow-pulse 2.5s ease-in-out infinite;}
+@keyframes winReveal{0%{transform:scale(0.4) rotate(-8deg);opacity:0;}65%{transform:scale(1.06) rotate(1.5deg);opacity:1;}100%{transform:scale(1) rotate(0);opacity:1;}}
+.win-reveal{animation:winReveal 0.55s cubic-bezier(0.34,1.56,0.64,1) forwards;}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:0.9;}50%{transform:scale(1.5);opacity:0.3;}}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:#f59e0b;animation:pulse-dot 1.4s ease-in-out infinite;}
+
+/* ── MODALS ── */
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(8,16,55,0.6);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+.modal-box{background:white;border-radius:26px;box-shadow:0 24px 80px rgba(0,0,0,0.22);padding:30px;width:100%;max-width:420px;margin:16px;max-height:90vh;overflow-y:auto;animation:slideDown 0.3s ease;}
+
+/* ── FILTER CHIPS ── */
+.chip{padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.chip.active{background:var(--navy2);color:white;border-color:var(--navy2);}
+.chip:not(.active){background:#f1f5f9;color:#64748b;border-color:#e2e8f0;}
+.chip:not(.active):hover{background:#e2e8f0;}
+
+/* ── PROGRESS BAR ── */
+.prog-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;transition:width 0.8s cubic-bezier(0.25,1,0.5,1);}
+
+/* ── MOBILE ── */
+#mobileBar{display:none;}
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  #mobileBar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:white;border-top:1px solid #e2e8f0;padding:6px 0 env(safe-area-inset-bottom);}
+  .main-content{padding:16px 16px 80px;}
+  .main-topbar{padding:12px 16px;}
+}
+@media(min-width:769px){
+  #sidebarOverlay{display:none!important;}
+}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;z-index:100;display:flex;flex-direction:column;gap:8px;}
+.toast-item{background:#0f2167;color:white;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.2);animation:slideDown 0.3s ease;max-width:300px;}
+.toast-item.success{background:#059669;}
+.toast-item.warn   {background:#d97706;}
+.toast-item.error  {background:#dc2626;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SIDEBAR                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="sidebarOverlay" class="fixed inset-0 z-30 bg-black/40" style="display:none;" onclick="tutupSidebar()"></div>
+<aside id="sidebar">
+  <!-- Logo -->
+  <div class="sb-logo">
+    <div class="sb-logo-badge"><span>RAT ke-30 · 2026</span></div>
+    <h1>KOPKAR Adaro<br>Karya Mandiri</h1>
+    <p>Panel Admin Panitia</p>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sb-nav">
+    <p class="sb-section-label">Menu Utama</p>
+    <div class="nav-item active" id="nav-absensi" onclick="setTab('absensi')">
+      <span class="nav-icon">✅</span>
+      <span>Absensi</span>
+      <span class="nav-badge" id="badgeCheckin">0</span>
+    </div>
+    <div class="nav-item" id="nav-doorprize" onclick="setTab('doorprize')">
+      <span class="nav-icon">🎡</span>
+      <span>Door Prize</span>
+      <span class="nav-badge" id="badgeDP">0</span>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <div class="sb-footer">
+    <!-- Proyektor link -->
+    <a href="pemenang.html" target="_blank" class="proj-link mb-2" style="display:flex;">
+      <span>📺</span>
+      <div>
+        <p>Layar Proyektor</p>
+        <p>Tampilkan ke peserta</p>
+      </div>
+    </a>
+    <!-- Admin status -->
+    <div class="pin-status" onclick="toggleAdmin()">
+      <div class="pin-dot" id="pinDot" style="background:#ef4444;"></div>
+      <div>
+        <p class="pin-label" id="pinLabel">Login Admin</p>
+        <p class="pin-sub"   id="pinSub">Klik untuk masuk</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  MAIN                                          -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- Top bar -->
+  <div class="main-topbar">
+    <button id="menuBtn" class="lg:hidden btn btn-ghost btn-sm" style="display:none;" onclick="bukaSidebar()">☰</button>
+    <div>
+      <p class="page-title" id="pageTitle">Absensi Hari H</p>
+      <p class="page-sub">Sabtu, 28 Maret 2026 · Gedung PLUT KUMKM Mabuun</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="muatSemua()" class="btn btn-ghost btn-sm flex items-center gap-2">
+        <span id="refreshIcon">🔄</span>
+        <span class="hidden sm:inline">Segarkan</span>
+      </button>
+      <div class="text-right hidden sm:block">
+        <p class="text-xs font-bold text-gray-400">Diperbarui</p>
+        <p class="text-xs font-black text-gray-500" id="lastRefresh">—</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CONTENT ─── -->
+  <div class="main-content">
+
+    <!-- ════ TAB: ABSENSI ════ -->
+    <div id="tab-absensi">
+
+      <!-- STAT CARDS -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <p class="stat-label">Total Check-in</p>
+          <p class="stat-value text-[var(--navy2)]" id="aStatTotal">—</p>
+          <p class="stat-sub">dari peserta hadir</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:#059669;">Sesuai RSVP</p>
+          <p class="stat-value" style="color:#059669;" id="aStatSesuai">—</p>
+          <p class="stat-sub">hadir sesuai konfirmasi</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:#0284c7;">Belum Absen</p>
+          <p class="stat-value text-sky-600" id="aStatBelum">—</p>
+          <p class="stat-sub">sudah RSVP hadir</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:#ea580c;">Tak Terduga</p>
+          <p class="stat-value text-orange-500" id="aStatTak">—</p>
+          <p class="stat-sub">non-RSVP / beda status</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+
+        <!-- ── CHECK-IN PANEL ── -->
+        <div class="lg:col-span-2">
+          <div class="panel mb-5">
+            <div class="panel-hd">
+              <p class="panel-title"><span>🔍</span> Verifikasi Check-in</p>
+              <div class="flex items-center gap-2 text-xs font-black text-emerald-600">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block"></span>
+                <span id="checkinCounter">0 hadir</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="flex gap-2 mb-4">
+                <input type="text" id="checkInInput" class="inp flex-1" placeholder="No. Karyawan / Anggota" maxlength="20"
+                       onkeydown="if(event.key==='Enter')verifyCheckIn()">
+                <button onclick="verifyCheckIn()" id="btnVerify" class="btn btn-navy px-4 shrink-0">
+                  <span id="verifyIcon">→</span>
+                </button>
+              </div>
+              <!-- Member card -->
+              <div id="memberCard" class="hidden member-card">
+                <div class="flex items-start gap-3 mb-3">
+                  <div id="memberAvatar" class="w-11 h-11 rounded-xl flex items-center justify-center text-xl font-black shrink-0"
+                       style="background:#e0e7ff;color:#3730a3;">?</div>
+                  <div class="flex-1 min-w-0">
+                    <p id="memberNama"   class="font-black text-base leading-tight truncate">—</p>
+                    <p id="memberDetail" class="text-gray-400 text-xs font-semibold mt-0.5">—</p>
+                  </div>
+                  <span id="memberRsvpBadge" class="text-xs font-black px-2 py-1 rounded-lg shrink-0 bg-gray-100 text-gray-500">—</span>
+                </div>
+                <div id="memberAction"></div>
+              </div>
+              <!-- Tip -->
+              <p class="text-gray-300 text-xs font-semibold mt-4 text-center">
+                Masukkan nomor karyawan lalu tekan Enter
+              </p>
+            </div>
+          </div>
+
+          <!-- Last 5 check-ins -->
+          <div class="panel">
+            <div class="panel-hd">
+              <p class="panel-title"><span>🕐</span> Check-in Terbaru</p>
+            </div>
+            <div class="panel-body p-0">
+              <div id="recentCheckins" class="divide-y divide-gray-50">
+                <p class="text-center text-gray-300 text-sm font-semibold py-8">Belum ada data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ABSENSI TABLE ── -->
+        <div class="lg:col-span-3">
+          <div class="panel">
+            <div class="panel-hd flex-wrap gap-3">
+              <p class="panel-title"><span>📋</span> Rekap Kehadiran</p>
+              <div id="adminAbsensiHint" class="text-xs text-amber-600 font-bold bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+                🔒 Login admin untuk lihat detail
+              </div>
+            </div>
+            <div id="absensiTableWrap" class="hidden">
+              <!-- Kuorum -->
+              <div class="px-5 pt-4 pb-2">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="text-sm font-black text-gray-600">Progres Kuorum</p>
+                  <p class="text-sm font-black" id="kuorumPct">—</p>
+                </div>
+                <div class="prog-bar"><div class="prog-fill bg-[var(--navy2)]" id="kuorumBar" style="width:0%"></div></div>
+                <p class="text-xs text-gray-400 font-semibold mt-1" id="kuorumSub">Target: 208 suara · Total Anggota: 414</p>
+              </div>
+              <!-- Filter -->
+              <div class="flex flex-wrap gap-2 px-5 py-3 border-b border-gray-50">
+                <input type="text" id="absenSearch" class="inp text-sm py-2 px-3" style="max-width:180px;" placeholder="🔍 Cari nama / nomor...">
+                <div class="flex gap-1.5 flex-wrap">
+                  <span class="chip active" onclick="filterAbsen('semua',this)">Semua</span>
+                  <span class="chip" onclick="filterAbsen('sesuai',this)">✅ Sesuai</span>
+                  <span class="chip" onclick="filterAbsen('belum',this)">🔵 Belum</span>
+                  <span class="chip" onclick="filterAbsen('takTerduga',this)">⚠️ Tak Terduga</span>
+                  <span class="chip" onclick="filterAbsen('dikuasakan',this)">❌ Dikuasakan</span>
+                </div>
+              </div>
+              <!-- Table -->
+              <div class="overflow-auto max-h-[50vh]">
+                <table class="absen-table">
+                  <thead><tr>
+                    <th>No. Anggota</th>
+                    <th>Nama</th>
+                    <th>Site</th>
+                    <th>RSVP</th>
+                    <th>Status</th>
+                    <th>Waktu</th>
+                  </tr></thead>
+                  <tbody id="absenTbody">
+                    <tr><td colspan="6" class="text-center text-gray-300 py-10">Memuat data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-absensi -->
+
+    <!-- ════ TAB: DOOR PRIZE ════ -->
+    <div id="tab-doorprize" style="display:none;">
+
+      <!-- STAT CARDS -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <p class="stat-label">Total Sesi</p>
+          <p class="stat-value text-[var(--navy2)]" id="dpStatSesi">—</p>
+          <p class="stat-sub">sesi door prize</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:var(--gold2);">Total Pemenang</p>
+          <p class="stat-value text-amber-600" id="dpStatPemenang">—</p>
+          <p class="stat-sub">sudah dikonfirmasi</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:#059669;">Eligible</p>
+          <p class="stat-value text-emerald-600" id="dpStatEligible">—</p>
+          <p class="stat-sub">peserta hadir (bisa menang)</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" style="color:#7c3aed;">Sesi Selesai</p>
+          <p class="stat-value text-violet-600" id="dpStatSelesai">—</p>
+          <p class="stat-sub">dari total sesi</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+
+        <!-- ── SESSION LIST ── -->
+        <div class="lg:col-span-2">
+          <div class="panel">
+            <div class="panel-hd">
+              <p class="panel-title"><span>🎁</span> Sesi Door Prize</p>
+              <button onclick="bukaFormSesi(null)" id="btnTambahSesi"
+                      class="hidden btn btn-navy btn-sm">+ Tambah Sesi</button>
+            </div>
+            <div class="panel-body">
+              <div id="dpLoading" class="text-center py-8"><div class="spinner mx-auto"></div></div>
+              <div id="dpEmpty"   class="hidden text-center py-10">
+                <p class="text-3xl mb-2">🎁</p>
+                <p class="text-gray-600 font-black text-sm">Belum ada sesi</p>
+                <p class="text-gray-400 text-xs mt-1" id="dpEmptyMsg">Login admin untuk membuat sesi.</p>
+              </div>
+              <div id="dpCards"   class="hidden space-y-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── WHEEL + PEMENANG ── -->
+        <div class="lg:col-span-3">
+
+          <!-- Wheel section (hanya muncul saat ada sesi aktif & admin login) -->
+          <div id="wheelSection" class="hidden panel mb-5 wheel-glow overflow-hidden">
+            <!-- Banner aktif -->
+            <div class="relative overflow-hidden px-6 py-5" style="background:linear-gradient(135deg,#0b1b4d,#0f2167 60%,#1e3a8a);">
+              <div class="absolute top-0 right-4 text-[100px] opacity-[0.05] select-none text-amber-300 font-black leading-none pointer-events-none">🎡</div>
+              <div class="relative z-10 flex items-center justify-between gap-4 flex-wrap">
+                <div class="flex items-center gap-3">
+                  <div class="pulse-dot shrink-0"></div>
+                  <div>
+                    <p class="text-amber-400 text-[10px] uppercase tracking-widest font-black mb-0.5">Sesi Aktif</p>
+                    <p class="text-white font-black text-lg leading-tight flex items-center gap-2">
+                      <span id="wsEmoji">🎁</span><span id="wsNama">—</span>
+                    </p>
+                    <p class="text-blue-300 text-xs font-semibold mt-0.5" id="wsNilai">—</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-center">
+                    <p class="text-[10px] text-blue-300 font-bold uppercase tracking-widest">Pemenang</p>
+                    <p class="text-white font-black text-xl" id="wsProgress">0/1</p>
+                  </div>
+                  <button onclick="konfirmasiSelesaiSesi()"
+                          class="btn btn-ghost btn-sm text-white border border-white/20 bg-white/10 hover:bg-white/20">✅ Selesai</button>
+                </div>
+              </div>
+            </div>
+            <!-- Canvas + winners -->
+            <div class="p-5">
+              <div class="flex flex-col sm:flex-row gap-6 items-start">
+                <div class="flex flex-col items-center gap-4 shrink-0">
+                  <div class="relative" id="wheelWrap">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheelCanvas" width="260" height="260" class="rounded-full"
+                            style="box-shadow:0 12px 40px rgba(15,33,103,0.2);display:block;"></canvas>
+                  </div>
+                  <button onclick="spinWheel()" id="spinBtn"
+                          class="btn btn-gold text-lg font-black px-10 py-3.5 w-full sm:w-auto" style="font-size:16px;">
+                    <span id="spinIcon">🎡</span><span id="spinText">PUTAR!</span>
+                  </button>
+                  <p class="text-gray-400 text-xs text-center"><strong id="eligibleText" class="text-gray-600">—</strong> peserta eligible</p>
+                </div>
+                <div class="flex-1 w-full min-w-0">
+                  <div class="flex items-center justify-between mb-3">
+                    <p class="font-black text-sm text-gray-600 flex items-center gap-2"><span>🏆</span> Pemenang Sesi Ini</p>
+                    <span class="text-xs text-gray-400 font-bold" id="wsQuota">—</span>
+                  </div>
+                  <div id="wsWinnersList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All-session winners summary -->
+          <div class="panel">
+            <div class="panel-hd">
+              <p class="panel-title"><span>🏆</span> Semua Pemenang</p>
+              <a href="pemenang.html" target="_blank" class="btn btn-ghost btn-sm flex items-center gap-1.5 text-amber-600 no-underline">
+                📺 Proyektor
+              </a>
+            </div>
+            <div id="allWinnersBody" class="panel-body">
+              <p class="text-gray-300 text-sm font-semibold text-center py-6">Belum ada pemenang.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /tab-doorprize -->
+
+  </div><!-- /.main-content -->
+</div><!-- /#main -->
+
+<!-- ─── MOBILE BOTTOM BAR ─── -->
+<div id="mobileBar">
+  <button onclick="setTab('absensi')"   id="mbar-absensi"   class="flex-1 flex flex-col items-center gap-0.5 py-2 text-[var(--navy2)] font-black text-[10px]"><span class="text-xl">✅</span>Absensi</button>
+  <button onclick="setTab('doorprize')" id="mbar-doorprize" class="flex-1 flex flex-col items-center gap-0.5 py-2 text-gray-400 font-bold   text-[10px]"><span class="text-xl">🎡</span>Door Prize</button>
+  <button onclick="toggleAdmin()"                           class="flex-1 flex flex-col items-center gap-0.5 py-2 text-gray-400 font-bold   text-[10px]" id="mAdminBtn"><span class="text-xl">🔒</span><span id="mAdminLabel">Admin</span></button>
+  <a      href="pemenang.html" target="_blank"              class="flex-1 flex flex-col items-center gap-0.5 py-2 text-amber-500 font-bold   text-[10px] no-underline"><span class="text-xl">📺</span>Proyektor</a>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  PIN MODAL                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="pinModal" class="modal-bg">
+  <div class="modal-box text-center">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5" style="background:var(--navy2);">🔐</div>
+    <h3 class="text-2xl font-black text-[var(--navy2)] mb-1">Akses Admin</h3>
+    <p class="text-gray-400 text-sm mb-6">Masukkan PIN untuk mengelola data dan memutar roda.</p>
+    <input type="password" id="pinInput" class="inp text-2xl tracking-[0.6em] text-center font-black mb-2"
+           placeholder="••••••" maxlength="12" onkeydown="if(event.key==='Enter')verifikasiPin()">
+    <p id="pinError" class="text-red-500 text-sm font-bold mb-4 hidden">❌ PIN salah, coba lagi.</p>
+    <div class="flex gap-3 mt-1">
+      <button onclick="tutupPinModal()" class="btn btn-ghost flex-1 py-3.5">Batal</button>
+      <button onclick="verifikasiPin()" class="btn btn-navy flex-1 py-3.5">Masuk →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  SESSION FORM MODAL                         -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="sesiModal" class="modal-bg">
+  <div class="modal-box">
+    <h3 class="text-xl font-black text-[var(--navy2)] mb-5" id="sesiModalTitle">Tambah Sesi Door Prize</h3>
+    <div class="space-y-4">
+      <div>
+        <label class="text-sm font-bold text-gray-500 block mb-1.5">🎯 Nama Hadiah <span class="text-red-400">*</span></label>
+        <input type="text" id="fNama" class="inp" placeholder='contoh: Smart TV Samsung 43"'>
+      </div>
+      <div>
+        <label class="text-sm font-bold text-gray-500 block mb-1.5">💰 Nilai / Keterangan <span class="text-red-400">*</span></label>
+        <input type="text" id="fNilai" class="inp" placeholder="contoh: Rp 5.000.000 atau 2 unit @Rp 500.000">
+      </div>
+      <div class="flex gap-3">
+        <div class="w-28">
+          <label class="text-sm font-bold text-gray-500 block mb-1.5">🎨 Ikon</label>
+          <input type="text" id="fEmoji" class="inp text-3xl text-center" placeholder="🎁" maxlength="4" value="🎁">
+        </div>
+        <div class="flex-1">
+          <label class="text-sm font-bold text-gray-500 block mb-1.5">👥 Jumlah Pemenang <span class="text-red-400">*</span></label>
+          <input type="number" id="fJumlah" class="inp text-center text-xl font-black" min="1" max="100" value="1">
+        </div>
+      </div>
+      <div>
+        <p class="text-xs text-gray-400 font-semibold mb-2">Pilihan cepat:</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="pilEmoji('📺')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">📺</button>
+          <button type="button" onclick="pilEmoji('🚲')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">🚲</button>
+          <button type="button" onclick="pilEmoji('🛍️')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">🛍️</button>
+          <button type="button" onclick="pilEmoji('💰')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">💰</button>
+          <button type="button" onclick="pilEmoji('🏆')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">🏆</button>
+          <button type="button" onclick="pilEmoji('💻')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">💻</button>
+          <button type="button" onclick="pilEmoji('📱')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">📱</button>
+          <button type="button" onclick="pilEmoji('⌚')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">⌚</button>
+          <button type="button" onclick="pilEmoji('🎫')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">🎫</button>
+          <button type="button" onclick="pilEmoji('🎁')" class="text-xl p-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:scale-110 transition-all border border-gray-100">🎁</button>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="tutupFormSesi()" class="btn btn-ghost flex-1 py-4">Batal</button>
+      <button onclick="simpanSesi()" id="btnSimpanSesi" class="btn btn-navy flex-1 py-4">
+        <span id="btnSimpanText">Simpan Sesi</span>
+        <div id="btnSimpanLoader" class="spinner spinner-sm spinner-white hidden"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  WINNER MODAL                               -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="winnerModal" class="modal-bg" style="background:rgba(8,16,55,0.88);">
+  <div id="winnerCard" class="modal-box text-center" style="max-width:420px;background:linear-gradient(160deg,#0b1b4d,#0f2167);">
+    <div class="flex justify-center gap-2 mb-5 text-2xl">
+      <span style="animation:winReveal 0.38s ease 0.08s forwards;opacity:0;display:inline-block">⭐</span>
+      <span style="animation:winReveal 0.38s ease 0.18s forwards;opacity:0;display:inline-block">🌟</span>
+      <span style="animation:winReveal 0.38s ease 0.28s forwards;opacity:0;display:inline-block">⭐</span>
+    </div>
+    <p class="text-amber-400 text-[10px] uppercase tracking-widest font-black mb-1">🎁 Pemenang Door Prize</p>
+    <p class="text-blue-300 text-sm font-bold mb-5" id="winnerSesiLabel">—</p>
+    <h2 id="winnerNama"   class="text-3xl font-black text-white mb-2 leading-tight">—</h2>
+    <p  id="winnerDetail" class="text-blue-300 font-semibold mb-8">—</p>
+    <div class="flex gap-3">
+      <button onclick="tutupWinner(false)"
+              class="flex-1 py-4 rounded-2xl font-bold text-white/60 bg-white/10 hover:bg-white/15 transition-all">↩ Putar Ulang</button>
+      <button onclick="tutupWinner(true)" id="btnKonfirmasi"
+              class="flex-1 py-4 rounded-2xl font-black bg-amber-400 hover:bg-amber-300 text-amber-950 transition-all flex items-center justify-center gap-2">
+        <span id="btnKonfirmasiText">🏆 Konfirmasi</span>
+        <div id="btnKonfirmasiLoader" class="spinner spinner-sm hidden" style="border-top-color:#92400e;border-color:rgba(146,64,14,0.2);"></div>
+      </button>
+    </div>
+    <p class="text-white/20 text-xs mt-4">Satu orang hanya bisa menang 1× di semua sesi</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  SCRIPTS                                    -->
+<!-- ═══════════════════════════════════════════ -->
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────
+const GAS_URL   = 'https://script.google.com/macros/s/AKfycbydt5ZrJ9iGdP1sS4rY3EKc4CzIJWAOBUzaDckHdgZ8jGAUkf8xgYXr7KhNlyfOtvTo/exec';
+const ADMIN_PIN = 'RAT2026';
+const WHEEL_COLORS = ['#0f2167','#1e3a8a','#1d4ed8','#2563eb','#3b82f6','#60a5fa','#f59e0b','#d97706','#b45309','#f97316','#10b981','#059669','#8b5cf6','#7c3aed','#ec4899','#be185d'];
+
+// ─── STATE ───────────────────────────────────────────────────
+let isAdmin       = false;
+let currentTab    = 'absensi';
+let editingSesiId = null;
+let currentWinner = null;
+let isSpinning    = false;
+let wheelRot      = 0;
+
+// Data
+let rsvpList    = [];
+let checkedIn   = [];
+let allSesi     = [];
+let allPemenang = [];
+let eligiblePool= [];
+let activeSesi  = null;
+
+// Absensi filter
+let absenFilter = 'semua';
+let absenSearch = '';
+let absenRows   = [];  // computed merged rows
+
+// ─── INIT ─────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  drawWheel(0);
+  muatSemua();
+  setInterval(muatSemua, 60000);
+  document.getElementById('absenSearch').addEventListener('input', function() {
+    absenSearch = this.value; renderAbsenTable();
+  });
+  // Responsive menu button
+  if (window.innerWidth < 769) document.getElementById('menuBtn').style.display = '';
+});
+
+// ─── TAB SWITCH ──────────────────────────────────────────────
+function setTab(tab) {
+  currentTab = tab;
+  ['absensi','doorprize'].forEach(t => {
+    document.getElementById(`tab-${t}`).style.display = t === tab ? '' : 'none';
+    document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+    const mb = document.getElementById(`mbar-${t}`);
+    if (mb) { mb.style.color = t === tab ? 'var(--navy2)' : ''; mb.style.fontWeight = t === tab ? '900' : '700'; }
+  });
+  const titles = { absensi:'Absensi Hari H', doorprize:'Door Prize Multi-Sesi' };
+  document.getElementById('pageTitle').textContent = titles[tab];
+  if (tab === 'doorprize') { setTimeout(() => drawWheel(wheelRot), 80); }
+  tutupSidebar();
+}
+
+// ─── SIDEBAR (mobile) ────────────────────────────────────────
+function bukaSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebarOverlay').style.display=''; }
+function tutupSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').style.display='none'; }
+
+// ─── ADMIN AUTH ──────────────────────────────────────────────
+function toggleAdmin() { if (isAdmin) kunciAdmin(); else bukaModalPin(); }
+function bukaModalPin() {
+  const m = document.getElementById('pinModal'); m.classList.add('open');
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinError').classList.add('hidden');
+  setTimeout(() => document.getElementById('pinInput').focus(), 80);
+}
+function tutupPinModal() { document.getElementById('pinModal').classList.remove('open'); }
+function verifikasiPin() {
+  if (document.getElementById('pinInput').value === ADMIN_PIN) {
+    tutupPinModal(); activateAdmin();
+  } else {
+    document.getElementById('pinError').classList.remove('hidden');
+    document.getElementById('pinInput').value = ''; document.getElementById('pinInput').focus();
+  }
+}
+function activateAdmin() {
+  isAdmin = true;
+  document.getElementById('pinDot').style.background  = '#10b981';
+  document.getElementById('pinLabel').textContent     = 'Admin Aktif';
+  document.getElementById('pinSub').textContent       = 'Klik untuk keluar';
+  const mb = document.getElementById('mAdminBtn');
+  mb.querySelector('span').textContent = '🔓';
+  document.getElementById('mAdminLabel').textContent  = 'Aktif';
+  mb.style.color = '#059669';
+  document.getElementById('btnTambahSesi').classList.remove('hidden');
+  document.getElementById('absensiTableWrap').classList.remove('hidden');
+  document.getElementById('adminAbsensiHint').classList.add('hidden');
+  toast('Admin aktif ✓', 'success');
+  renderAll();
+}
+function kunciAdmin() {
+  isAdmin = false;
+  document.getElementById('pinDot').style.background  = '#ef4444';
+  document.getElementById('pinLabel').textContent     = 'Login Admin';
+  document.getElementById('pinSub').textContent       = 'Klik untuk masuk';
+  const mb = document.getElementById('mAdminBtn');
+  mb.querySelector('span').textContent = '🔒';
+  document.getElementById('mAdminLabel').textContent  = 'Admin';
+  mb.style.color = '';
+  document.getElementById('btnTambahSesi').classList.add('hidden');
+  document.getElementById('absensiTableWrap').classList.add('hidden');
+  document.getElementById('adminAbsensiHint').classList.remove('hidden');
+  document.getElementById('wheelSection').classList.add('hidden');
+  renderAll();
+}
+
+// ─── DATA LOADING ─────────────────────────────────────────────
+async function muatSemua() {
+  document.getElementById('refreshIcon').textContent = '⏳';
+  try {
+    const [absenRes, dpRes] = await Promise.all([
+      fetch(`${GAS_URL}?action=getAbsensi&t=${Date.now()}`).then(r=>r.json()),
+      fetch(`${GAS_URL}?action=getDoorprize&t=${Date.now()}`).then(r=>r.json())
+    ]);
+    rsvpList    = absenRes.rsvpList    || [];
+    checkedIn   = absenRes.checkedIn   || [];
+    allSesi     = (dpRes.sesi          || []).sort((a,b)=>(a.urutan||0)-(b.urutan||0));
+    allPemenang = dpRes.pemenang       || [];
+    hitungEligible();
+    renderAll();
+    document.getElementById('lastRefresh').textContent = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  } catch(e) { console.error(e); toast('Gagal memuat data', 'error'); }
+  finally { document.getElementById('refreshIcon').textContent = '🔄'; }
+}
+
+function hitungEligible() {
+  const winnerIds = new Set(allPemenang.map(p=>p.noAnggota));
+  eligiblePool = checkedIn.filter(c => c.rsvpKehadiran === 'Tatap Muka' && !winnerIds.has(c.id));
+}
+
+// ─── RENDER ALL ───────────────────────────────────────────────
+function renderAll() {
+  activeSesi = allSesi.find(s=>s.status==='aktif') || null;
+  renderAbsensi();
+  renderDoorprize();
+}
+
+// ═════════════════════════════════════════════
+//  ABSENSI RENDER
+// ═════════════════════════════════════════════
+function renderAbsensi() {
+  // Build merged rows
+  const rsvpMap = {};
+  rsvpList.forEach(r => { rsvpMap[r.id] = r; });
+  const checkinMap = {};
+  checkedIn.forEach(c => { checkinMap[c.id] = c; });
+
+  // RSVP hadir tatap muka
+  const rsvpHadir = rsvpList.filter(r=>r.kehadiran==='Tatap Muka');
+
+  let sesuai=0, belum=0, dikuasakan=0, takTerduga=0;
+  absenRows = [];
+
+  // 1) Loop RSVP hadir
+  rsvpHadir.forEach(r => {
+    const ci = checkinMap[r.id];
+    if (ci) {
+      sesuai++;
+      absenRows.push({ id:r.id, nama:r.nama, site:r.site, rsvp:'Tatap Muka', status:'sesuai', waktu:ci.timestamp });
+    } else {
+      belum++;
+      absenRows.push({ id:r.id, nama:r.nama, site:r.site, rsvp:'Tatap Muka', status:'belum', waktu:'' });
+    }
+  });
+  // 2) RSVP dikuasakan tapi hadir
+  rsvpList.filter(r=>r.kehadiran!=='Tatap Muka').forEach(r => {
+    const ci = checkinMap[r.id];
+    if (ci) {
+      dikuasakan++;
+      absenRows.push({ id:r.id, nama:r.nama, site:r.site, rsvp:r.kehadiran||'-', status:'dikuasakan', waktu:ci.timestamp });
+    }
+  });
+  // 3) Check-in tanpa RSVP (tak terduga)
+  checkedIn.forEach(c => {
+    if (!rsvpMap[c.id]) {
+      takTerduga++;
+      absenRows.push({ id:c.id, nama:c.nama, site:c.site, rsvp:'Tidak RSVP', status:'takTerduga', waktu:c.timestamp });
+    }
+  });
+
+  // Stats
+  const totalCheckin = checkedIn.length;
+  document.getElementById('aStatTotal').textContent  = totalCheckin;
+  document.getElementById('aStatSesuai').textContent = sesuai;
+  document.getElementById('aStatBelum').textContent  = belum;
+  document.getElementById('aStatTak').textContent    = takTerduga + dikuasakan;
+  document.getElementById('checkinCounter').textContent = `${totalCheckin} hadir`;
+  document.getElementById('badgeCheckin').textContent   = totalCheckin;
+
+  // Kuorum (tatap muka RSVP = quorum voters)
+  const kuorum = rsvpHadir.length;
+  const pct    = Math.min(100, Math.round(kuorum/208*100));
+  document.getElementById('kuorumPct').textContent = `${pct}%`;
+  document.getElementById('kuorumBar').style.width = `${pct}%`;
+  document.getElementById('kuorumBar').style.background = pct >= 100 ? '#059669' : 'var(--navy2)';
+  document.getElementById('kuorumSub').textContent = `${kuorum}/208 kuorum · RSVP Tatap Muka`;
+
+  // Recent check-ins
+  const recent = [...checkedIn].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp)).slice(0,5);
+  document.getElementById('recentCheckins').innerHTML = recent.length === 0
+    ? '<p class="text-center text-gray-300 text-sm font-semibold py-8">Belum ada check-in.</p>'
+    : recent.map(c => `
+        <div class="flex items-center gap-3 px-5 py-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-black text-xs shrink-0">✓</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-black text-sm truncate">${esc(c.nama)}</p>
+            <p class="text-gray-400 text-xs">${esc(c.site)} · ${esc(c.id)}</p>
+          </div>
+          <p class="text-xs text-gray-300 font-semibold shrink-0">${fmtTime(c.timestamp)}</p>
+        </div>`).join('');
+
+  if (isAdmin) renderAbsenTable();
+}
+
+function renderAbsenTable() {
+  let rows = absenRows;
+  if (absenFilter !== 'semua') rows = rows.filter(r=>r.status===absenFilter);
+  if (absenSearch) {
+    const q = absenSearch.toLowerCase();
+    rows = rows.filter(r=>r.nama.toLowerCase().includes(q) || r.id.toLowerCase().includes(q));
+  }
+  const badgeCfg = {
+    sesuai:    { cls:'badge-sesuai',  label:'✅ Sesuai' },
+    belum:     { cls:'badge-belum',   label:'🔵 Belum' },
+    dikuasakan:{ cls:'badge-kuas',    label:'❌ Dikuasakan' },
+    takTerduga:{ cls:'badge-tak',     label:'⚠️ Tak Terduga' },
+    tanpaRsvp: { cls:'badge-tanpa',   label:'⬜ Tanpa RSVP' }
+  };
+  document.getElementById('absenTbody').innerHTML = rows.length === 0
+    ? `<tr><td colspan="6" class="text-center text-gray-300 py-10 font-semibold">Tidak ada data.</td></tr>`
+    : rows.map(r => {
+        const b = badgeCfg[r.status] || badgeCfg.tanpaRsvp;
+        return `<tr>
+          <td class="font-black text-[var(--navy2)]">${esc(r.id)}</td>
+          <td class="font-bold">${esc(r.nama)}</td>
+          <td class="text-gray-500">${esc(r.site)}</td>
+          <td class="text-gray-500 text-xs">${esc(r.rsvp)}</td>
+          <td><span class="badge ${b.cls}">${b.label}</span></td>
+          <td class="text-gray-400 text-xs">${r.waktu ? fmtTime(r.waktu) : '—'}</td>
+        </tr>`;
+      }).join('');
+}
+
+function filterAbsen(f, el) {
+  absenFilter = f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderAbsenTable();
+}
+
+// ─── VERIFY CHECK-IN ──────────────────────────────────────────
+async function verifyCheckIn() {
+  const id = document.getElementById('checkInInput').value.trim();
+  if (!id) return;
+  const btn = document.getElementById('btnVerify');
+  btn.disabled = true; document.getElementById('verifyIcon').textContent = '⏳';
+  try {
+    const r = await fetch(`${GAS_URL}?action=verifyCheckIn&id=${encodeURIComponent(id)}`).then(x=>x.json());
+    renderMemberCard(id, r);
+  } catch(e) { toast('Gagal memverifikasi', 'error'); }
+  finally { btn.disabled=false; document.getElementById('verifyIcon').textContent = '→'; }
+}
+
+function renderMemberCard(id, r) {
+  const card = document.getElementById('memberCard');
+  card.classList.remove('hidden','checkin-ok','checkin-warn','checkin-err');
+
+  if (r.memberStatus === 'not_found') {
+    card.classList.add('checkin-err');
+    document.getElementById('memberAvatar').textContent = '?';
+    document.getElementById('memberNama').textContent   = 'Anggota tidak ditemukan';
+    document.getElementById('memberDetail').textContent = `No. ${id} tidak ada di database.`;
+    document.getElementById('memberRsvpBadge').textContent   = '❌ Tidak Ada';
+    document.getElementById('memberRsvpBadge').className     = 'text-xs font-black px-2 py-1 rounded-lg shrink-0 bg-red-100 text-red-600';
+    document.getElementById('memberAction').innerHTML         = '';
+    return;
+  }
+
+  const inisial = (r.nama||'?').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  document.getElementById('memberAvatar').textContent = inisial;
+  document.getElementById('memberNama').textContent   = r.nama;
+  document.getElementById('memberDetail').textContent = `${r.site} · No. ${id}`;
+
+  const rsvpCls = { 'Tatap Muka':'bg-blue-100 text-blue-800', 'Tidak Hadir':'bg-orange-100 text-orange-800', 'not_rsvp':'bg-gray-100 text-gray-600' };
+  const rsvpLbl = { 'Tatap Muka':'✅ Tatap Muka', 'Tidak Hadir':'❌ Tidak Hadir', 'not_rsvp':'— Belum RSVP' };
+  const rsvpBadge = document.getElementById('memberRsvpBadge');
+  rsvpBadge.textContent = rsvpLbl[r.rsvpStatus]||r.rsvpStatus;
+  rsvpBadge.className   = `text-xs font-black px-2 py-1 rounded-lg shrink-0 ${rsvpCls[r.rsvpStatus]||'bg-gray-100 text-gray-500'}`;
+
+  if (r.checkInStatus === 'checked_in') {
+    card.classList.add('checkin-warn');
+    document.getElementById('memberAction').innerHTML = `
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+        <p class="text-amber-700 font-black text-sm">⚠️ Sudah check-in</p>
+        <p class="text-amber-600 text-xs font-semibold mt-0.5">Pada ${fmtTime(r.checkInTime)}</p>
+      </div>`;
+  } else {
+    card.classList.add('checkin-ok');
+    document.getElementById('memberAction').innerHTML = `
+      <button onclick="prosesCheckIn('${esc(id)}','${esc(r.nama)}','${esc(r.site)}','${esc(r.rsvpStatus)}')"
+              class="btn btn-navy w-full py-3.5">
+        ✅ Check-in Sekarang
+      </button>`;
+  }
+}
+
+async function prosesCheckIn(id, nama, site, rsvpStatus) {
+  const btn = document.querySelector('#memberAction button');
+  if (btn) { btn.disabled=true; btn.innerHTML='<div class="spinner spinner-sm spinner-white"></div> Menyimpan...'; }
+  try {
+    const r = await postGAS('checkIn',{ id, nama, site, rsvpStatus });
+    if (r.status==='success') {
+      toast(`✅ ${nama} berhasil check-in`, 'success');
+      document.getElementById('checkInInput').value = '';
+      document.getElementById('memberCard').classList.add('hidden');
+      await muatSemua();
+    } else { toast(`⚠️ ${r.nama||nama} sudah check-in sebelumnya`, 'warn'); }
+  } catch(e) { toast('Gagal check-in', 'error'); }
+}
+
+// ═════════════════════════════════════════════
+//  DOOR PRIZE RENDER
+// ═════════════════════════════════════════════
+function renderDoorprize() {
+  const selesaiCount = allSesi.filter(s=>s.status==='selesai').length;
+  document.getElementById('dpStatSesi').textContent    = allSesi.length;
+  document.getElementById('dpStatPemenang').textContent= allPemenang.length;
+  document.getElementById('dpStatEligible').textContent= eligiblePool.length;
+  document.getElementById('dpStatSelesai').textContent = selesaiCount;
+  document.getElementById('badgeDP').textContent       = allPemenang.length;
+
+  renderSesiCards();
+  renderWheelSection();
+  renderAllWinners();
+  drawWheel(wheelRot);
+}
+
+function renderSesiCards() {
+  const loading = document.getElementById('dpLoading');
+  const empty   = document.getElementById('dpEmpty');
+  const cards   = document.getElementById('dpCards');
+  loading.classList.add('hidden');
+
+  if (allSesi.length === 0) {
+    cards.classList.add('hidden'); empty.classList.remove('hidden');
+    document.getElementById('dpEmptyMsg').textContent = isAdmin ? 'Klik "+ Tambah Sesi" untuk mulai.' : 'Login admin untuk membuat sesi.';
+    return;
+  }
+  empty.classList.add('hidden'); cards.classList.remove('hidden');
+
+  cards.innerHTML = allSesi.map(s => {
+    const pw    = allPemenang.filter(p=>p.sesiId===s.id);
+    const stMap = { draft:['bg-gray-100 text-gray-500','🔒 Draft'], aktif:['bg-amber-100 text-amber-800','🎡 Aktif'], selesai:['bg-emerald-100 text-emerald-700','✅ Selesai'] };
+    const [stCls, stLbl] = stMap[s.status] || stMap.draft;
+    const borderCls = s.status==='aktif'?'aktif':s.status==='selesai'?'selesai':'';
+
+    const winnersHtml = pw.length > 0
+      ? `<div class="mt-3 pt-3 border-t border-gray-50 space-y-1.5">${pw.map((w,i)=>`
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 font-black text-[10px] flex items-center justify-center shrink-0">${i+1}</span>
+            <p class="font-bold text-sm truncate flex-1">${esc(w.nama)} <span class="text-gray-400 font-normal text-xs">· ${esc(w.site)}</span></p>
+            ${isAdmin && s.status!=='selesai'?`<button onclick="hapusPemenang('${s.id}','${esc(w.noAnggota)}')" class="text-red-300 hover:text-red-500 text-xs ml-auto">✕</button>`:''}
+          </div>`).join('')}</div>` : '';
+
+    let ctrl = '';
+    if (isAdmin) {
+      if (s.status === 'draft')
+        ctrl = `<div class="flex gap-2 mt-3 pt-3 border-t border-gray-50">
+          <button onclick="bukaFormSesi('${s.id}')" class="btn btn-ghost btn-sm flex-1">✏️ Edit</button>
+          <button onclick="konfirmasiAktifkan('${s.id}')" class="btn btn-amber btn-sm flex-1">🎡 Aktifkan</button>
+          <button onclick="konfirmasiHapusSesi('${s.id}','${esc(s.nama)}')" class="btn btn-danger btn-sm">🗑️</button>
+        </div>`;
+      else if (s.status === 'aktif')
+        ctrl = `<div class="flex gap-2 mt-3 pt-3 border-t border-gray-50">
+          <button onclick="scrollKeWheel()" class="btn btn-gold btn-sm flex-1 text-xs">🎡 Ke Roda Putar ↓</button>
+          <button onclick="konfirmasiSelesaiSesi()" class="btn btn-emerald btn-sm flex-1">✅ Selesaikan</button>
+        </div>`;
+      else if (s.status === 'selesai')
+        ctrl = `<div class="flex gap-2 mt-3 pt-3 border-t border-gray-50">
+          <button onclick="konfirmasiHapusSesi('${s.id}','${esc(s.nama)}')" class="btn btn-danger btn-sm w-full">🗑️ Hapus Sesi</button>
+        </div>`;
+    }
+
+    return `<div class="sesi-card ${borderCls} p-4 fade-up">
+      <div class="flex items-start gap-3">
+        <span class="text-3xl shrink-0 mt-0.5">${s.emoji||'🎁'}</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2 mb-0.5">
+            <p class="font-black text-sm leading-tight truncate">${esc(s.nama)}</p>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${stCls}">${stLbl}</span>
+          </div>
+          <p class="text-gray-400 text-xs font-semibold">${esc(s.nilai)}</p>
+          <p class="text-gray-300 text-[11px] font-semibold mt-0.5">${pw.length}/${s.jumlahPemenang} pemenang</p>
+        </div>
+      </div>
+      ${winnersHtml}
+      ${ctrl}
+    </div>`;
+  }).join('');
+}
+
+function renderWheelSection() {
+  const ws = document.getElementById('wheelSection');
+  if (!isAdmin || !activeSesi) { ws.classList.add('hidden'); return; }
+  ws.classList.remove('hidden');
+
+  const pw   = allPemenang.filter(p=>p.sesiId===activeSesi.id);
+  const sisa = activeSesi.jumlahPemenang - pw.length;
+  document.getElementById('wsEmoji').textContent     = activeSesi.emoji || '🎁';
+  document.getElementById('wsNama').textContent      = activeSesi.nama;
+  document.getElementById('wsNilai').textContent     = activeSesi.nilai;
+  document.getElementById('wsProgress').textContent  = `${pw.length}/${activeSesi.jumlahPemenang}`;
+  document.getElementById('wsQuota').textContent     = `Butuh ${sisa} lagi`;
+  document.getElementById('eligibleText').textContent= eligiblePool.length;
+  document.getElementById('spinBtn').disabled = (isSpinning || eligiblePool.length === 0 || sisa <= 0);
+
+  document.getElementById('wsWinnersList').innerHTML = pw.length === 0
+    ? '<p class="text-gray-400 text-sm text-center py-6">Belum ada pemenang.</p>'
+    : pw.map((w,i) => `
+        <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <div class="w-7 h-7 rounded-lg bg-amber-400 flex items-center justify-center text-white font-black text-xs shrink-0">${i+1}</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-black text-sm truncate text-amber-900">${esc(w.nama)}</p>
+            <p class="text-amber-600 text-xs">${esc(w.site)} · ${esc(w.noAnggota)}</p>
+          </div>
+          <button onclick="hapusPemenang('${activeSesi.id}','${esc(w.noAnggota)}')" class="text-red-300 hover:text-red-500 text-sm">✕</button>
+        </div>`).join('');
+  drawWheel(wheelRot);
+}
+
+function renderAllWinners() {
+  const body = document.getElementById('allWinnersBody');
+  if (allPemenang.length === 0) {
+    body.innerHTML = '<p class="text-gray-300 text-sm font-semibold text-center py-6">Belum ada pemenang.</p>';
+    return;
+  }
+  // Group by sesi
+  const bySesi = {};
+  allSesi.forEach(s => { bySesi[s.id] = { sesi:s, winners:[] }; });
+  allPemenang.forEach(p => {
+    if (bySesi[p.sesiId]) bySesi[p.sesiId].winners.push(p);
+    else bySesi[p.sesiId] = { sesi:{nama:p.namaHadiah,emoji:'🎁'}, winners:[p] };
+  });
+  body.innerHTML = Object.values(bySesi).filter(x=>x.winners.length>0).map(x=>`
+    <div class="mb-5">
+      <p class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+        <span>${x.sesi.emoji||'🎁'}</span> ${esc(x.sesi.nama)}
+      </p>
+      ${x.winners.map((w,i) => `
+        <div class="flex items-center gap-3 py-2.5 border-b border-gray-50 last:border-0">
+          <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 font-black text-xs flex items-center justify-center shrink-0">${i+1}</span>
+          <div class="flex-1 min-w-0">
+            <p class="font-black text-sm truncate">${esc(w.nama)}</p>
+            <p class="text-gray-400 text-xs">${esc(w.site)} · ${esc(w.noAnggota)}</p>
+          </div>
+          <p class="text-xs text-gray-300 font-semibold shrink-0">${fmtTime(w.timestamp)}</p>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function scrollKeWheel() { document.getElementById('wheelSection').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+// ═════════════════════════════════════════════
+//  SESSION FORM
+// ═════════════════════════════════════════════
+function pilEmoji(e) { document.getElementById('fEmoji').value = e; }
+function bukaFormSesi(sesiId) {
+  editingSesiId = sesiId;
+  const m = document.getElementById('sesiModal'); m.classList.add('open');
+  document.getElementById('sesiModalTitle').textContent = sesiId ? 'Edit Sesi Door Prize' : 'Tambah Sesi Door Prize';
+  document.getElementById('btnSimpanText').textContent  = sesiId ? 'Simpan Perubahan' : 'Tambah Sesi';
+  if (sesiId) {
+    const s = allSesi.find(x=>x.id===sesiId);
+    if (s) {
+      document.getElementById('fNama').value   = s.nama;
+      document.getElementById('fNilai').value  = s.nilai;
+      document.getElementById('fEmoji').value  = s.emoji||'🎁';
+      document.getElementById('fJumlah').value = s.jumlahPemenang;
+    }
+  } else {
+    ['fNama','fNilai'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fEmoji').value = '🎁';
+    document.getElementById('fJumlah').value = 1;
+  }
+  setTimeout(()=>document.getElementById('fNama').focus(),80);
+}
+function tutupFormSesi() { document.getElementById('sesiModal').classList.remove('open'); editingSesiId=null; }
+async function simpanSesi() {
+  const nama   = document.getElementById('fNama').value.trim();
+  const nilai  = document.getElementById('fNilai').value.trim();
+  const emoji  = document.getElementById('fEmoji').value.trim()||'🎁';
+  const jumlah = Math.max(1,parseInt(document.getElementById('fJumlah').value)||1);
+  if (!nama||!nilai) { toast('Nama & nilai wajib diisi!','error'); return; }
+  const btn = document.getElementById('btnSimpanSesi');
+  btn.disabled=true; document.getElementById('btnSimpanText').classList.add('hidden'); document.getElementById('btnSimpanLoader').classList.remove('hidden');
+  try {
+    await postGAS(editingSesiId?'updateSesi':'createSesi',{sesiId:editingSesiId,nama,nilai,emoji,jumlah});
+    tutupFormSesi(); await muatSemua();
+    toast(editingSesiId?'Sesi diperbarui':'Sesi berhasil ditambahkan','success');
+  } catch(e) { toast('Gagal menyimpan','error'); }
+  finally { btn.disabled=false; document.getElementById('btnSimpanText').classList.remove('hidden'); document.getElementById('btnSimpanLoader').classList.add('hidden'); }
+}
+async function konfirmasiAktifkan(sesiId) {
+  if (!confirm('Aktifkan sesi ini? Sesi aktif yang lain akan dikembalikan ke draft.')) return;
+  await postGAS('activateSesi',{sesiId}); await muatSemua();
+  toast('Sesi diaktifkan 🎡','success'); setTimeout(scrollKeWheel,400);
+}
+async function konfirmasiSelesaiSesi() {
+  if (!activeSesi) return;
+  const pw   = allPemenang.filter(p=>p.sesiId===activeSesi.id);
+  const sisa = activeSesi.jumlahPemenang - pw.length;
+  const msg  = sisa > 0 ? `Masih kurang ${sisa} pemenang. Tetap selesaikan sesi ini?` : 'Tandai sesi ini selesai?';
+  if (!confirm(msg)) return;
+  await postGAS('selesaiSesi',{sesiId:activeSesi.id}); await muatSemua();
+  toast('Sesi selesai ✅','success');
+}
+async function konfirmasiHapusSesi(sesiId,nama) {
+  if (!confirm(`Hapus sesi "${nama}"? Semua pemenang di sesi ini juga dihapus.`)) return;
+  await postGAS('deleteSesi',{sesiId}); await muatSemua();
+  toast('Sesi dihapus','warn');
+}
+
+// ═════════════════════════════════════════════
+//  WHEEL
+// ═════════════════════════════════════════════
+function drawWheel(rot) {
+  const canvas = document.getElementById('wheelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const outerR = Math.min(cx,cy) - 6;
+  const innerR = 32;
+  ctx.clearRect(0,0,W,H);
+  const pool = eligiblePool;
+  const n    = pool.length === 0 ? 12 : Math.min(Math.max(pool.length,6),20);
+  const seg  = (Math.PI*2)/n;
+  for (let i=0;i<n;i++) {
+    const s=rot+i*seg, e=s+seg;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,outerR,s,e); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i%WHEEL_COLORS.length]; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.7)'; ctx.lineWidth=2; ctx.stroke();
+    if (pool.length>0 && pool.length<=20) {
+      const nm = (pool[i%pool.length].nama||'').split(' ')[0].substring(0,8);
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(s+seg/2);
+      ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,0.92)';
+      ctx.font=`bold ${Math.max(8,Math.min(12,130/n))}px Plus Jakarta Sans`;
+      ctx.shadowColor='rgba(0,0,0,0.25)'; ctx.shadowBlur=2;
+      ctx.fillText(nm,outerR-8,4); ctx.restore();
+    }
+  }
+  const cg=ctx.createRadialGradient(cx-4,cy-4,0,cx,cy,innerR);
+  cg.addColorStop(0,'#1e3a8a'); cg.addColorStop(1,'#0c1a4f');
+  ctx.beginPath(); ctx.arc(cx,cy,innerR,0,Math.PI*2);
+  ctx.fillStyle=cg; ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.shadowColor='transparent';
+  ctx.fillStyle = pool.length>0?'#f59e0b':'#64748b';
+  ctx.font='bold 8px Plus Jakarta Sans'; ctx.textAlign='center';
+  ctx.fillText('DOOR',cx,cy-3.5); ctx.fillText('PRIZE',cx,cy+8);
+}
+
+function spinWheel() {
+  if (isSpinning||eligiblePool.length===0||!activeSesi) return;
+  const pw = allPemenang.filter(p=>p.sesiId===activeSesi.id);
+  if (pw.length>=activeSesi.jumlahPemenang) { toast('Kuota pemenang sesi ini sudah penuh','warn'); return; }
+  currentWinner = eligiblePool[Math.floor(Math.random()*eligiblePool.length)];
+  isSpinning=true;
+  document.getElementById('spinBtn').disabled=true;
+  document.getElementById('spinText').textContent='Berputar...';
+  document.getElementById('spinIcon').textContent='⏳';
+  const totalRad=(1440+Math.random()*720+360)*(Math.PI/180);
+  const dur=4800, t0=performance.now(), r0=wheelRot;
+  function step(now) {
+    const p=Math.min((now-t0)/dur,1), e=1-Math.pow(1-p,4);
+    wheelRot=r0+totalRad*e; drawWheel(wheelRot);
+    if (p<1) requestAnimationFrame(step);
+    else {
+      isSpinning=false;
+      document.getElementById('spinText').textContent='PUTAR!';
+      document.getElementById('spinIcon').textContent='🎡';
+      revealWinner();
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+function revealWinner() {
+  if (!currentWinner||!activeSesi) return;
+  document.getElementById('winnerNama').textContent   = currentWinner.nama;
+  document.getElementById('winnerDetail').textContent = `No. ${currentWinner.id} · Site: ${currentWinner.site}`;
+  document.getElementById('winnerSesiLabel').textContent = `${activeSesi.emoji} ${activeSesi.nama} · ${activeSesi.nilai}`;
+  const m=document.getElementById('winnerModal'); m.classList.add('open');
+  const c=document.getElementById('winnerCard');
+  c.classList.remove('win-reveal'); void c.offsetWidth; c.classList.add('win-reveal');
+  confetti({particleCount:160,spread:80,origin:{y:0.6},colors:['#0f2167','#f59e0b','#10b981','#ffffff','#3b82f6']});
+  setTimeout(()=>confetti({particleCount:80,spread:130,origin:{x:0.1,y:0.55}}),300);
+  setTimeout(()=>confetti({particleCount:80,spread:130,origin:{x:0.9,y:0.55}}),580);
+}
+
+async function tutupWinner(konfirmasi) {
+  if (konfirmasi && currentWinner && activeSesi) {
+    const btn=document.getElementById('btnKonfirmasi');
+    const t=document.getElementById('btnKonfirmasiText');
+    const l=document.getElementById('btnKonfirmasiLoader');
+    btn.disabled=true; t.classList.add('hidden'); l.classList.remove('hidden');
+    try {
+      const r = await postGAS('savePemenang',{
+        sesiId:activeSesi.id, namaHadiah:activeSesi.nama,
+        noAnggota:currentWinner.id, nama:currentWinner.nama, site:currentWinner.site
+      });
+      if (r.status==='already_winner') {
+        toast(`⚠️ ${currentWinner.nama} sudah pernah menang di sesi lain!`,'warn');
+        btn.disabled=false; t.classList.remove('hidden'); l.classList.add('hidden');
+        return;
+      }
+      document.getElementById('winnerModal').classList.remove('open');
+      await muatSemua();
+      toast(`🏆 ${currentWinner.nama} berhasil dikonfirmasi!`,'success');
+      const pwBaru = allPemenang.filter(p=>p.sesiId===activeSesi.id);
+      if (activeSesi && pwBaru.length >= activeSesi.jumlahPemenang) {
+        await postGAS('selesaiSesi',{sesiId:activeSesi.id});
+        await muatSemua(); toast('Sesi auto-selesai karena kuota terpenuhi ✅','success');
+      }
+    } catch(e) { toast('Gagal menyimpan pemenang','error'); }
+    finally { btn.disabled=false; t.classList.remove('hidden'); l.classList.add('hidden'); }
+  } else {
+    document.getElementById('winnerModal').classList.remove('open');
+    if (!isSpinning) document.getElementById('spinBtn').disabled=(eligiblePool.length===0);
+  }
+  currentWinner=null;
+}
+
+async function hapusPemenang(sesiId, noAnggota) {
+  if (!confirm('Batalkan kemenangan anggota ini? Mereka akan kembali ke pool.')) return;
+  await postGAS('deletePemenang',{sesiId,noAnggota});
+  await muatSemua(); toast('Pemenang dibatalkan','warn');
+}
+
+// ═════════════════════════════════════════════
+//  HELPERS
+// ═════════════════════════════════════════════
+async function postGAS(action,payload) {
+  const r = await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})});
+  return r.json();
+}
+function esc(s) {
+  const d=document.createElement('div'); d.appendChild(document.createTextNode(s||'')); return d.innerHTML;
+}
+function fmtTime(ts) {
+  if (!ts) return '—';
+  try { return new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return ts; }
+}
+function toast(msg, type='info') {
+  const el=document.createElement('div');
+  el.className=`toast-item ${type}`;
+  el.textContent=msg;
+  document.getElementById('toast').appendChild(el);
+  setTimeout(()=>el.remove(),3800);
+}
+</script>
+</body>
+</html>
